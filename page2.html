@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>My Second Web Page</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <style>
+    header {
+      background: url(central_park.jpg) 0 -200px no-repeat;
+      background-size: 1500px;
+      height: 400px;
+      padding-top: 100px;
+      padding-left: 100px;
+      font-weight: bold;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 60px;
+      color: #fff;
+    }
+    nav {
+      background-color: rgb(255, 245, 239);
+      height: 50px;
+      text-align: center;
+      padding-top: 2px;
+    }
+    nav ul { margin: 0; padding: 0; }
+    nav li {
+      list-style-type: none;
+      display: inline;
+      padding: 20px;
+    }
+    a { text-decoration: none; }
+    a:link { color: #000; }
+    a:visited { color: #1d1d1d; }
+    a:hover { color: #3391ff; }
+    a:active { color: #ff3300; }
+    main { min-height: 400px; }
+    main h1 {
+      color: rgb(153, 112, 179);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    table {
+      border-collapse: collapse;
+      margin-top: 1rem;
+      width: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    caption {
+      font-weight: bold;
+      margin-bottom: .5rem;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: .5rem;
+      text-align: left;
+    }
+    thead th { background: #f6f6f6; }
+    tfoot td {
+      background: #fafafa;
+      font-weight: 600;
+    }
+    footer {
+      height: 40px;
+      background-color: rgb(129,141,179);
+      text-align: center;
+      padding-top: 20px;
+      color: rgb(211,218,240);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: rgb(153, 112, 179);
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    #btn:hover {
+      background-color: rgb(129, 90, 159);
+    }
+  </style>
+  <script>
+    $(document).ready(function() {
+      $("#btn").click(function() {
+        $.getJSON("data.json", function(data) {
+          var table = `
+            <caption>${data.title}</caption>
+            <thead>
+              <tr>
+                <th>${data.heading}</th>
+                <th>${data.head1}</th>
+                <th>${data.head2}</th>
+                <th>${data.head3}</th>
+                <th>${data.head4}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>${data.subheadcal}</td>
+                <td>${data.cal1}</td>
+                <td>${data.cal2}</td>
+                <td>${data.cal3}</td>
+                <td>${data.cal4}</td>
+              </tr>
+              <tr>
+                <td>${data.subheadfat}</td>
+                <td>${data.fat1}</td>
+                <td>${data.fat2}</td>
+                <td>${data.fat3}</td>
+                <td>${data.fat4}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>${data.subheadven}</td>
+                <td>${data.ven1}</td>
+                <td>${data.ven2}</td>
+                <td>${data.ven3}</td>
+                <td>${data.ven4}</td>
+              </tr>
+            </tfoot>
+          `;
+          $("table").html(table);
+        });
+      });
+    });
+  </script>
+</head>
+<body>
+<div id="container">
+  <header>My Web Site Brand</header>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li>Gallery</li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>My Second Heading</h1>
+    <p>My Second Paragraph</p>
+    <table></table>
+    <input type="button" id="btn" value="Load Data" />
+  </main>
+  <footer>&copy; Copyright 2025</footer>
+</div>
+</body>
+</html>
